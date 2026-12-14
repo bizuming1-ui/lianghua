@@ -1,0 +1,116 @@
+  [说] 收到,开始执行:新建一个记事本，输入你好吗，命名为bzm。
+  tokens: in 4047 (cache hit 3200) out 171 | 1068ms
+  served by: deepseek-flash (asked for deepseek-flash)
+[1] Create bzm.txt on Desktop with 你好吗 via PowerShell, then verify.
+  > {"a":"ps","cmd":"$p='C:\\Users\\28013\\Desktop\\bzm.txt'; Set-Content -Path $p -Value '你好吗' -Encoding UTF8 -NoNewline; Get-Item $p | Select-Object FullName,Leng...
+    FullName                       Length
+--------                       ------
+C:\Users\28013\Desktop\bzm.txt      9
+你好吗
+  tokens: in 4279 (cache hit 3456) out 176 | 1078ms
+[2] File created and verified: 9 bytes, content 你好吗. Done.
+
+DONE: 已在桌面创建记事本文件 bzm.txt，内容为“你好吗”（UTF-8，9 字节），并已读回验证。
+  [说] 任务完成。已在桌面创建记事本文件 bzm.txt，内容为“你好吗”（UTF-8，9 字节），并已读回验证
+
+Task (SPACE = start/stop talking 按空格开始/结束说话, empty = quit, /voice, /say, /test, /resume, /guard, /safe, /full, /bench, /accel, /doctor) > 打开微信，给老虎不抓鼠发一条信息
+  Mission contract: risk LOW | open | targets 0 | counts 1 | constraints 0  (/mission shows it, CU37=off disables)
+TASK: 打开微信，给老虎不抓鼠发一条信息
+
+[MISSION CONTRACT v37 - binding; the TASK above stays the source of truth]
+SCOPE: do exactly what the TASK says. No extra side effects: no extra files, messages, settings or windows left changed.
+COUNTS: 一 条 (resolve to exact identities in the memo once, then act on those only)
+RISK: LOW
+DONE ONLY WHEN: 1) the target window or page is in the foreground and its title / url matches the target  (verify each against the CURRENT observation; evidence = what you saw)
+IF BLOCKED OR AMBIGUOUS: use ask; never guess a target.
+  tokens: in 3978 (cache hit 3200) out 97 | 1023ms
+[1] WeChat is minimized; focus it, then use chat action to send one message to 老虎不抓鼠.
+  > {"a":"focus","title":"Weixin"}
+    focused Weixin: '微信' rect 1139,249 1437x1216
+  EYES on: screenshots of the window in front go to deepseek-flash when you are stuck or ask (CU_VLM=off disables).
+  eyes: deepseek-flash | in 1509 out 314 | 2119ms
+  semantic audit: 18 icon label(s) set or corrected by geometry / glyph shape / history
+  tokens: in 5428 (cache hit 3328) out 81 | 948ms
+[2] Need to find contact 老虎不抓鼠 via search, then send one message.
+  > {"a":"click","id":50}
+    clicked 1330,372 on '微信' -> [50] icon 'search' | focus: Window '微信' | pixels: 289/1296 cells changed, region 1228,294-2560,1060
+  eyes: deepseek-flash | in 1541 out 134 | 1529ms
+  semantic audit: 22 icon label(s) set or corrected by geometry / glyph shape / history
+  tokens: in 5471 (cache hit 3456) out 84 | 926ms
+[3] Search box is at [2] '0 搜索'; click it and type the contact name.
+  > {"a":"click","id":2}
+    clicked 1294,333 on '微信' -> [2] OCR '0 搜索' | focus: Window '微信' | NEW WINDOW Weixin: Weixin | POPUP kind=generic 'Weixin' buttons: none readable -> unclassified window: read it (ocr / look) before pre...
+  eyes: deepseek-flash | in 1542 out 240 | 1693ms
+  semantic audit: 16 icon label(s) set or corrected by geometry / glyph shape / history
+  tokens: in 5578 (cache hit 3584) out 90 | 855ms
+[4] Search box is open; type contact name into it.
+  > {"a":"click","id":43}
+    clicked 1501,333 on '微信' -> [43] icon 'search box' | focus: Window '微信' | SMALL LOCAL CHANGE: 528 px changed at 1488,320-1513,345 right where you clicked (a small control reacted: toggle, caret, state...
+  > {"a":"type","text":"老虎不抓鼠","paste":true}
+    typed 5 chars | focus: Window '微信' | pixels: 231/1296 cells changed, region 1228,294-1731,1465
+  eyes: deepseek-flash | in 1542 out 273 | 1812ms
+  semantic audit: 7 icon label(s) set or corrected by geometry / glyph shape / history
+  tokens: in 5729 (cache hit 3840) out 85 | 856ms
+[5] Search results show contact 老虎不抓鼠 at [3]; click it to open the chat.
+  > {"a":"click","id":3}
+    clicked 1386,452 on 'Weixin' -> [3] OCR '老虎不抓鼠' | focus: Window '微信' | CLOSED Weixin: Weixin
+  eyes: deepseek-flash | in 1542 out 110 | 1674ms
+  semantic audit: 16 icon label(s) set or corrected by geometry / glyph shape / history
+  tokens: in 5946 (cache hit 3968) out 115 | 925ms
+[6] Chat with 老虎不抓鼠 is open; click input box and type message, then send once.
+  [说] 已经完成 1 项,继续推进。
+  > {"a":"click","x":1700,"y":1411}
+    clicked 1700,1411 on '微信' (inside [76] icon) | focus: Window 'Weixin' | NEW WINDOW Weixin: Weixin; foreground -> Weixin: Weixin | POPUP kind=generic 'Weixin' buttons: none readable -> unclassified win...
+  eyes: deepseek-flash | in 1166 out 111 | 1395ms
+  semantic audit: 1 icon label(s) set or corrected by geometry / glyph shape / history
+  tokens: in 5929 (cache hit 4224) out 85 | 834ms
+[7] A favorites picker opened accidentally; dismiss it with cancel.
+  > {"a":"popup","do":"dismiss"}
+    pressed 'dismiss (keyboard: no readable button)' on generic popup 'Weixin': closed | CLOSED Weixin: Weixin; foreground -> Weixin: 微信
+  eyes: deepseek-flash | in 1548 out 119 | 1775ms
+  semantic audit: 19 icon label(s) set or corrected by geometry / glyph shape / history
+  tokens: in 6368 (cache hit 4352) out 115 | 943ms
+[8] Chat with 老虎不抓鼠 is open; click input area and type message, then send once.
+  > {"a":"click","x":1700,"y":1370}
+    clicked 1700,1370 on '微信' (blind click: this app draws its own controls, nothing to snap to inside its window) | focus: Window '微信' | BLIND CLICK DELIVERED (custom-drawn UI: a focused input draws no p...
+  > {"a":"type","text":"你好，老虎不抓鼠！","paste":true}
+    typed 9 chars | focus: Window '微信' | pixels: 13/1296 cells changed, region 1613,925-2560,1465
+  semantic audit: 18 icon label(s) set or corrected by geometry / glyph shape / history
+  tokens: in 6564 (cache hit 4608) out 90 | 845ms
+[9] Message text appears in chat at y=974; press enter to send it.
+  > {"a":"key","keys":"enter"}
+    FAIL: SEND GUARD: the recipient of this message was never VERIFIED (a message sent after a hand-made search / click / enter reached the WRONG person in an earlier run). Nothing was sent. Use {"a":"chat","to...
+  semantic audit: 18 icon label(s) set or corrected by geometry / glyph shape / history
+  tokens: in 6774 (cache hit 4736) out 105 | 960ms
+[10] Send guard requires the chat action; use it with the exact contact name and message.
+  > {"a":"chat","to":"老虎不抓鼠","text":"你好，老虎不抓鼠！","send":true}
+    FAIL: NOT SENT: could not open and VERIFY the chat with '老虎不抓鼠'. Nothing was typed or sent. already open: focused Weixin: '微信' rect 1139,249 1437x1216 | try : no exact row for the name in the search results...
+  brain: deep thinking for the next step (stuck signal)
+  semantic audit: 18 icon label(s) set or corrected by geometry / glyph shape / history
+  eyes: deepseek-flash | in 2038 out 130 | 2037ms
+  EYES: WeChat chat with 老虎不抓鼠 open; message '你好，老虎不抓鼠！' typed in input box, unsent | state=normal | icons: [50]=open chat 老虎不抓鼠 [48]=chat info [49]=more options [75]=emoji [76]=attach file | try: 1) click 77 to send the typed message 2) pres...
+  tokens: in 7167 (cache hit 3200) out 1558 (thinking 1417) | 5476ms
+[11] Need to determine if the typed text sits in the input box or was already sent.
+  > {"a":"look","q":"Is the text \"你好，老虎不抓鼠！\" in the chat input box (unsent) or displayed as a sent message bubble in the chat history? Describe exactly where it i...
+  eyes: deepseek-flash | in 2074 out 138 | 2321ms
+    EYES: WeChat chat with 老虎不抓鼠 open; message text sits in the input box, unsent | state=normal | icons: [48]=chat info [49]=more options [75]=emoji [76]=attach file | try: 1) click 77 to send the messag...
+  tokens: in 7249 (cache hit 5248) out 967 (thinking 832) | 4826ms
+[12] Retry the chat action, which performs the only accepted recipient verification, to send to 老虎不抓鼠.
+  > {"a":"chat","to":"老虎不抓鼠","text":"你好，老虎不抓鼠！","send":true}
+    FAIL: NOT SENT: could not open and VERIFY the chat with '老虎不抓鼠'. Nothing was typed or sent. already open: focused Weixin: '微信' rect 1139,249 1437x1216 | try : no exact row for the name in the search results...
+  semantic audit: 19 icon label(s) set or corrected by geometry / glyph shape / history
+  tokens: in 7464 (cache hit 4992) out 172 | 1259ms
+[13] Chat header [1] 老虎不抓鼠 confirmed; draft text visible at y=974 in input. Send guard blocks manual enter, so ask human.
+  > {"a":"ask","q":"微信已打开与「老虎不抓鼠」的聊天，输入框里已写好「你好，老虎不抓鼠！」但发送守卫拒绝自动发送（无法通过收件人校验）。请手动按回车发送，或告诉我可以发送。"}
+  ? 微信已打开与「老虎不抓鼠」的聊天，输入框里已写好「你好，老虎不抓鼠！」但发送守卫拒绝自动发送（无法通过收件人校验）。请手动按回车发送，或告诉我可以发送。
+  [说] 我有个问题:微信已打开与「老虎不抓鼠」的聊天，输入框里已写好「你好，老虎不抓鼠
+  your answer 你的回答 (Enter when done; SPACE = speak 按空格语音回答) >
+  (nobody answered in 20s: carrying on alone)
+    NOBODY ANSWERED within 20 s (autopilot): do not wait for the human. If this step needs a login / captcha / payment only a human can do, mark it [-] in memo and finish everything else; otherwise try an...
+  tokens: in 7318 (cache hit 5632) out 282 | 1393ms
+[14] Header [1] 老虎不抓鼠 confirmed and draft text visible at y=974; guard blocks manual enter, so report blocked.
+
+DONE: 无法自动发送：微信 4.x 自绘界面下 chat 工具的收件人校验始终失败，手动回车被发送守卫拦截，人工询问也无人应答。聊天窗口已打开「老虎不抓鼠」，输入框里已写好「你好，老虎不抓鼠！」，请手动按回车发送。
+  [说] 任务完成。无法自动发送：微信 4.x 自绘界面下 chat 工具的收件人校验始终失败，手动回车被发送守卫拦截
+
+Task (SPACE = start/stop talking 按空格开始/结束说话, empty = quit, /voice, /say, /test, /resume, /guard, /safe, /full, /bench, /accel, /doctor) >
