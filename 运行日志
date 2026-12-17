@@ -4,22 +4,28 @@ TASK: 打开浏览器，进入百度，进入嘉立创EDA专业版，新建一�
 
 [MISSION CONTRACT v37 - binding; the TASK above stays the source of truth]
 SCOPE: do exactly what the TASK says. No extra side effects: no extra files, messages, settings or windows left changed.
-COUNTS: 一 个 | 一 个 (resolve to exact identities in the memo once, then act on those only)
+COUNTS: 一 个工程 | 一 个复杂一点 (resolve to exact identities in the memo once, then act on those only)
 RISK: HIGH - declare budget before the first commit; one commit per verified identity
 DONE ONLY WHEN: 1) the sent item is visible in the sent / chat view with the exact recipient and the exact text  2) Test-Path on the exact path is true and the size is greater than 0 (or the download list shows the file)  3) the target window or page is in the foreground and its title / url matches the target  (verify each against the CURRENT observation; evidence = what you saw)
 IF BLOCKED OR AMBIGUOUS: use ask; never guess a target.
   [说] 收到,开始执行:打开浏览器，进入百度，进入嘉立创EDA专业版。
   [eda] 嘉立创EDA job: 打开浏览器，进入百度，进入嘉立创EDA专业版，新建一个工程，绘制一个复杂一点的多元器件的电路原理图和PCB，原理图和PCB都做好后，导出保存到桌面，通过浏览器QQ邮箱发送给bizuming@outlook.com
   [eda] BROWSER MODE: 嘉立创EDA 专业版 runs in your web browser; the desktop client and its command-line client are NOT started or used (CU49_BROWSER=off switches this off).
-  [eda] built-in bridge listening on 127.0.0.1:49620
   [eda] browser: Baidu search "嘉立创EDA专业版" opened (https://www.baidu.com/s?wd=%E5%98%89%E7%AB%8B%E5%88%9BEDA%E4%B8%93%E4%B8%9A%E7%89%88)
   [eda] browser mode - opening the 嘉立创EDA 专业版 web editor in your browser: https://pro.lceda.cn/editor
+  [eda] web editor opened: log in at pro.lceda.cn if asked; the extension "Run API Gateway" must be installed with 允许外部交互 ticked; if Chrome/Edge asks to "access devices on your local network" click 允许. It connects 3~30 s after the editor has loaded (top menu API Gateway -> 重新连接 = immediate).
   [eda] connected through the bridge (port 49620, windows 1, cu47-tcp)
-  [eda] plan: 2-layer 50x40mm demo board, 5V USB-C powered. Features STM32G030F6P6 MCU with SWD header, I2C EEPROM (AT24C02C), 3.3V LDO, LED indicators, reset button, decoupl...  parts=15 nets=12
+  [eda] plan: 2-layer 50x40mm demo board, 5V USB-C powered. USB-C 5V feeds AMS1117-3.3 LDO with input/output caps; 3.3V powers STM32G030F6P6 MCU (SWD header, reset RC, decoup...  parts=14 nets=10
   [eda] new project ...
   [eda] project ready
-  [eda] building the schematic from the plan (15 parts, 12 nets), part by part ...
-        U1  FAILED: EDA call failed: EDA window "7e70f105-efd6-4548-a6f3-7ae7f528700b" disconnected while the code was running and no result came back within 30 s - the c...
-        U2  FAILED: EDA call failed: Request 9afd7a78-596c-4fd6-a477-32974257dd38 timed out after 60000ms
-        U3  FAILED: EDA call failed: Request 3cc586db-1dcf-4824-bda0-7e20dc877e70 timed out after 60000ms
-        J1  FAILED: EDA call failed: Request 873c1697-45cf-47d1-b662-6915f5191040 timed out after 60000ms
+  [eda] waiting until the editor is stable after opening the project ...
+  [eda] after opening the project: editor stable (answered in 3 ms, 1 s)
+  [eda] building the schematic from the plan (14 parts, 10 nets), part by part ...
+  [eda] before the first part: editor stable (answered in 2 ms, 0 s)
+  [eda] U1: no good library match - retrying with "AMS1117-3.3 SOT-223" C6186
+        U1  FAILED: timeout: create did not answer within 25000 ms
+  [eda] U2: no good library match - retrying with "STM32G030F6P6TR" C529330
+        U2  FAILED: timeout: create did not answer within 25000 ms
+  [eda] U3: no good library match - retrying with "AT24C02 EEPROM SOIC-8" C6208
+        U3  FAILED: timeout: create did not answer within 25000 ms
+  [eda] J1: no good library match - retrying with "TYPE-C-31-M-12 USB Type-C receptacle" C165948
