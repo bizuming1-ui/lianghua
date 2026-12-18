@@ -1,8 +1,8 @@
-# CU 51.0 installer - paste this WHOLE block into PowerShell 7 (pwsh 7.x) and press Enter  (or save it as a .ps1 file and run:  pwsh -NoProfile -ExecutionPolicy Bypass -File CU51-installer.ps1).
-# CU 51.0 = CU 50.0 (EVERY feature kept, byte for byte; CU51=off = the exact 50.0 behaviour) + LIVENESS + FAST SEARCH + LOOP GUARD (heartbeat while a long action runs, Find-CuFast, scan cap, loop hint, QuickEdit off, journal).
-# What it does: unpacks CU 50.0 (1339176 bytes) and the CU 51 layer, verifies size + SHA-256 of both, builds the combined script in memory, verifies ITS SHA-256 too, runs a SYNTAX GATE (nothing is written unless it parses),
-# keeps the previous version as cu.ps1.prev, keeps a pristine CU 50.0 as cu50-original.ps1 (launcher "cu50" = the exact old version), writes <LocalAppData>\cu45\cu.ps1 + manifest.json + launchers "cu45", "cu51", "cu45-master", "cu45-slave", then starts it.
-# Same install folder, same DATA folder (key, settings, log, cluster.json) as 50.0: nothing of your settings is lost. No admin rights needed.  CU_INSTALL_ONLY=1 = install without starting.
+# CU 52.0 installer - paste this WHOLE block into PowerShell 7 (pwsh 7.x) and press Enter  (or save it as a .ps1 file and run:  pwsh -NoProfile -ExecutionPolicy Bypass -File CU52-installer.ps1).
+# CU 52.0 = CU 51.0 (EVERY feature kept, byte for byte; CU52=off = the exact 51.0 behaviour) + FASTER PCB ROUTING (same copper, proven identical, about 1.8x faster) + A READ-BACK JOB REPORT for every finished 嘉立创EDA job.
+# What it does: unpacks CU 50.0 (1339176 bytes), the CU 51 layer and the CU 52 layer, verifies size + SHA-256 of each, builds the combined script in memory, verifies ITS SHA-256 too, runs a SYNTAX GATE (nothing is written unless it parses),
+# keeps the previous version as cu.ps1.prev, keeps a pristine CU 50.0 as cu50-original.ps1 and a pristine CU 51.0 as cu51-original.ps1 (launchers "cu50" and "cu51" = the exact old versions), writes <LocalAppData>\cu45\cu.ps1 + manifest.json + launchers "cu45", "cu52", "cu45-master", "cu45-slave", then starts it.
+# Same install folder, same DATA folder (key, settings, log, cluster.json) as 51.0: nothing of your settings is lost. No admin rights needed.  CU_INSTALL_ONLY=1 = install without starting.
 & {
 $ErrorActionPreference = 'Stop'
 if ($PSVersionTable.PSVersion.Major -lt 7) { Write-Host 'This needs PowerShell 7 (pwsh), not Windows PowerShell 5.1. Install it with:  winget install --id Microsoft.PowerShell -e' -ForegroundColor Yellow; return }
@@ -7930,7 +7930,115 @@ C708UmeDyOB6GQK1TLbFalQZ7DgLEhXlcjQpHsWj0g/6mXlPF58NKXOkgw1a/iceYCjGcaxUuFWd/EVE
 96ZU3azSBea3r+rX9t6bxb0V596kju6sq6tctAhjCB9kkv3CH1EEnRqKcFXbJGlUSaFKp6nO/+aunHyXf2t0f73ft+Zz0ne+R+nv
 NwdbffXDwpZJYOc72QiN2yX+fzbu2tUUZ/HKdnmFoldacbHKP5NsQlM7noah8pOKdUrOXYtHcyskapWM9tv+f7OraLcEegAA
 '@
-function Unpack51([string]$s, [int]$len, [int]$size, [string]$sha, [string]$what) {
+$lay52 = @'
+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
+'@
+function Unpack52([string]$s, [int]$len, [int]$size, [string]$sha, [string]$what) {
  $clean = $s -replace '\s', ''
  if ($clean.Length -ne $len) { throw ('The paste is incomplete or damaged (' + $what + ': ' + $clean.Length + ' of ' + $len + ' characters). Copy the whole block again, from the first line to the last }.') }
  $gz = [IO.MemoryStream]::new([Convert]::FromBase64String($clean))
@@ -7941,19 +8049,24 @@ function Unpack51([string]$s, [int]$len, [int]$size, [string]$sha, [string]$what
  if ($h -ne $sha) { throw ('Checksum mismatch (' + $what + '): the paste was damaged. Copy the block again.') }
  return , $bytes
 }
-$ob = Unpack51 $b64 590992 1339176 '07D9D7758D55D6EFB31E1C18901DC61ED33297BBBBA3CFDF7763D3269E0DCC60' 'CU 50.0'
-$lb = Unpack51 $lay 14196 31236 '1DBC94009FCA6C4FFAE9DC05DBA95CF6306AD417E250BC8AFEDF8A6A0F0F3E78' 'CU 51 layer'
+$ob = Unpack52 $b64 590992 1339176 '07D9D7758D55D6EFB31E1C18901DC61ED33297BBBBA3CFDF7763D3269E0DCC60' 'CU 50.0'
+$lb = Unpack52 $lay 14196 31236 '1DBC94009FCA6C4FFAE9DC05DBA95CF6306AD417E250BC8AFEDF8A6A0F0F3E78' 'CU 51 layer'
+$mb = Unpack52 $lay52 10572 21874 'E2D2AFCD480FA094E2D9BAFE9F5980719AAD96BA4F2192EABC677FA4C3C3828D' 'CU 52 layer'
 $u8 = [Text.UTF8Encoding]::new($false)
-$origText = $u8.GetString($ob); $layText = $u8.GetString($lb)
+$origText = $u8.GetString($ob); $layText = $u8.GetString($lb); $lay2Text = $u8.GetString($mb)
 $mark = "if (`$env:CU_NOMAIN -ne '1') { Start-CU"
 $i = $origText.LastIndexOf($mark, [StringComparison]::Ordinal)
 if ($i -lt 0) { throw 'The start line of CU 50.0 was not found: nothing was written.' }
-$text = $origText.Substring(0, $i) + $layText + $origText.Substring($i)
+$text51 = $origText.Substring(0, $i) + $layText + $origText.Substring($i)
+$bytes51 = $u8.GetBytes($text51)
+$sha51 = [BitConverter]::ToString([Security.Cryptography.SHA256]::HashData($bytes51)).Replace('-', '')
+if ($bytes51.Length -ne 1370412 -or $sha51 -ne '6EF2453916A64669724E7B7EFC793B918A4D64A150ADBE6DF93C80912A0B61B0') { throw 'The CU 51.0 rebuild does not match its checksum: nothing was written.' }
+$text = $origText.Substring(0, $i) + $layText + $lay2Text + $origText.Substring($i)
 $bytes = $u8.GetBytes($text)
 $sha = [BitConverter]::ToString([Security.Cryptography.SHA256]::HashData($bytes)).Replace('-', '')
-if ($bytes.Length -ne 1370412 -or $sha -ne '6EF2453916A64669724E7B7EFC793B918A4D64A150ADBE6DF93C80912A0B61B0') { throw 'The combined CU 51 script does not match its checksum: nothing was written.' }
+if ($bytes.Length -ne 1392286 -or $sha -ne 'EF99B2B747304FB77733F6CAB27DB5CB3F7E588693BA1F8467231F90952D46AD') { throw 'The combined CU 52 script does not match its checksum: nothing was written.' }
 try { [void][scriptblock]::Create($text) } catch { throw ('Syntax gate failed, nothing was written: ' + $_.Exception.Message) }
-Write-Host ('Verified CU 51.0: CU 50.0 (' + $ob.Length + ' bytes, untouched) + layer (' + $lb.Length + ' bytes) = ' + $bytes.Length + ' bytes, sha256 ' + $sha.Substring(0, 12) + '..., syntax gate passed') -ForegroundColor DarkGray
+Write-Host ('Verified CU 52.0: CU 50.0 (' + $ob.Length + ' bytes, untouched) + CU 51 layer (' + $lb.Length + ' bytes, untouched) + CU 52 layer (' + $mb.Length + ' bytes) = ' + $bytes.Length + ' bytes, sha256 ' + $sha.Substring(0, 12) + '..., syntax gate passed') -ForegroundColor DarkGray
 $la = [Environment]::GetFolderPath('LocalApplicationData'); if (-not $la) { $la = [IO.Path]::GetTempPath() }
 $dir = Join-Path $la 'cu45'
 [void][IO.Directory]::CreateDirectory($dir)
@@ -7961,51 +8074,49 @@ $file = Join-Path $dir 'cu.ps1'
 $bom = [byte[]](0xEF, 0xBB, 0xBF)
 $same = $false
 if (Test-Path -LiteralPath $file) { try { $old = [IO.File]::ReadAllBytes($file); $same = ($old.Length -eq $bytes.Length + 3) -and ([BitConverter]::ToString([Security.Cryptography.SHA256]::HashData($old[3..($old.Length - 1)])).Replace('-', '') -eq $sha) } catch { $same = $false } }
-if ($same) { Write-Host ('CU 51.0 is already installed and identical (' + $file + '), nothing to write.') -ForegroundColor Green }
+if ($same) { Write-Host ('CU 52.0 is already installed and identical (' + $file + '), nothing to write.') -ForegroundColor Green }
 else {
  if (Test-Path -LiteralPath $file) { try { Copy-Item -LiteralPath $file -Destination ($file + '.prev') -Force; Write-Host ('Previous version kept as ' + $file + '.prev') -ForegroundColor DarkGray } catch { } }
  $tmp = $file + '.new'
  [IO.File]::WriteAllBytes($tmp, [byte[]]($bom + $bytes))
  Move-Item -LiteralPath $tmp -Destination $file -Force
  try { Unblock-File -Path $file } catch { }
- Write-Host ('Saved ' + $file + '  (CU 51.0, sha256 verified, ' + $t0.ElapsedMilliseconds + ' ms)') -ForegroundColor Green
+ Write-Host ('Saved ' + $file + '  (CU 52.0, sha256 verified, ' + $t0.ElapsedMilliseconds + ' ms)') -ForegroundColor Green
 }
-# the pristine CU 50.0 (exactly what you had), so you can always go back:  cu50
+# the pristine older versions (exactly what you had), so you can always go back:  cu50  /  cu51
+foreach ($old2 in @(@('cu50-original.ps1', $ob, '07D9D7758D55D6EFB31E1C18901DC61ED33297BBBBA3CFDF7763D3269E0DCC60'), @('cu51-original.ps1', $bytes51, $sha51))) {
+ try {
+  $of = Join-Path $dir $old2[0]; $need = $true
+  if (Test-Path -LiteralPath $of) { try { $o5 = [IO.File]::ReadAllBytes($of); $need = -not (($o5.Length -eq $old2[1].Length + 3) -and ([BitConverter]::ToString([Security.Cryptography.SHA256]::HashData($o5[3..($o5.Length - 1)])).Replace('-', '') -eq $old2[2])) } catch { $need = $true } }
+  if ($need) { [IO.File]::WriteAllBytes($of, [byte[]]($bom + $old2[1])); try { Unblock-File -Path $of } catch { } }
+ } catch { }
+}
 try {
- $orig50 = Join-Path $dir 'cu50-original.ps1'
- $need = $true
- if (Test-Path -LiteralPath $orig50) { try { $o5 = [IO.File]::ReadAllBytes($orig50); $need = -not (($o5.Length -eq $ob.Length + 3) -and ([BitConverter]::ToString([Security.Cryptography.SHA256]::HashData($o5[3..($o5.Length - 1)])).Replace('-', '') -eq '07D9D7758D55D6EFB31E1C18901DC61ED33297BBBBA3CFDF7763D3269E0DCC60')) } catch { $need = $true } }
- if ($need) { [IO.File]::WriteAllBytes($orig50, [byte[]]($bom + $ob)); try { Unblock-File -Path $orig50 } catch { } }
-} catch { }
-try {
- $man = [ordered]@{ product = 'CU'; version = '51.0'; base = '50.0'; sha256 = $sha; bytes = $bytes.Length; base_sha256 = '07D9D7758D55D6EFB31E1C18901DC61ED33297BBBBA3CFDF7763D3269E0DCC60'; installedAt = (Get-Date).ToString('s'); pwsh = $PSVersionTable.PSVersion.ToString(); runtime = [Runtime.InteropServices.RuntimeInformation]::FrameworkDescription }
+ $man = [ordered]@{ product = 'CU'; version = '52.0'; base = '51.0'; sha256 = $sha; bytes = $bytes.Length; base_sha256 = $sha51; cu50_sha256 = '07D9D7758D55D6EFB31E1C18901DC61ED33297BBBBA3CFDF7763D3269E0DCC60'; installedAt = (Get-Date).ToString('s'); pwsh = $PSVersionTable.PSVersion.ToString(); runtime = [Runtime.InteropServices.RuntimeInformation]::FrameworkDescription }
  [IO.File]::WriteAllText((Join-Path $dir 'manifest.json'), ($man | ConvertTo-Json), [Text.UTF8Encoding]::new($false))
 } catch { }
 $pw = Join-Path $PSHOME $(if ($IsWindows) { 'pwsh.exe' } else { 'pwsh' })
 if (-not (Test-Path -LiteralPath $pw)) { $pw = (Get-Command pwsh -ErrorAction SilentlyContinue).Source }
+$exeBits = [IO.UnixFileMode]'UserRead, UserWrite, UserExecute, GroupRead, GroupExecute, OtherRead, OtherExecute'
 try {
- if ($IsWindows) {
-  foreach ($nm in 'cu45', 'cu51') { [IO.File]::WriteAllText((Join-Path $dir ($nm + '.cmd')), "@echo off`r`n`"$pw`" -NoLogo -NoProfile -ExecutionPolicy Bypass -File `"%~dp0cu.ps1`" %*`r`n") }
-  [IO.File]::WriteAllText((Join-Path $dir 'cu50.cmd'), "@echo off`r`n`"$pw`" -NoLogo -NoProfile -ExecutionPolicy Bypass -File `"%~dp0cu50-original.ps1`" %*`r`n")
- }
- else {
-  foreach ($nm in 'cu45', 'cu51') { $sh = Join-Path $dir $nm; [IO.File]::WriteAllText($sh, "#!/bin/sh`nexec `"$pw`" -NoLogo -NoProfile -File `"$file`" `"`$@`"`n"); [IO.File]::SetUnixFileMode($sh, [IO.UnixFileMode]'UserRead, UserWrite, UserExecute, GroupRead, GroupExecute, OtherRead, OtherExecute') }
-  $sh0 = Join-Path $dir 'cu50'; [IO.File]::WriteAllText($sh0, "#!/bin/sh`nexec `"$pw`" -NoLogo -NoProfile -File `"$(Join-Path $dir 'cu50-original.ps1')`" `"`$@`"`n"); [IO.File]::SetUnixFileMode($sh0, [IO.UnixFileMode]'UserRead, UserWrite, UserExecute, GroupRead, GroupExecute, OtherRead, OtherExecute')
+ foreach ($ln in @(@('cu45', 'cu.ps1'), @('cu52', 'cu.ps1'), @('cu51', 'cu51-original.ps1'), @('cu50', 'cu50-original.ps1'))) {
+  if ($IsWindows) { [IO.File]::WriteAllText((Join-Path $dir ($ln[0] + '.cmd')), "@echo off`r`n`"$pw`" -NoLogo -NoProfile -ExecutionPolicy Bypass -File `"%~dp0$($ln[1])`" %*`r`n") }
+  else { $sh = Join-Path $dir $ln[0]; [IO.File]::WriteAllText($sh, "#!/bin/sh`nexec `"$pw`" -NoLogo -NoProfile -File `"$(Join-Path $dir $ln[1])`" `"`$@`"`n"); [IO.File]::SetUnixFileMode($sh, $exeBits) }
  }
 } catch { }
 try {
  foreach ($r in @(@('cu45-master', 'master'), @('cu45-slave', 'slave'))) {
   if ($IsWindows) { [IO.File]::WriteAllText((Join-Path $dir ($r[0] + '.cmd')), "@echo off`r`nset CU45_ROLE=$($r[1])`r`n`"$pw`" -NoLogo -NoProfile -ExecutionPolicy Bypass -File `"%~dp0cu.ps1`" %*`r`n") }
-  else { $sh2 = Join-Path $dir $r[0]; [IO.File]::WriteAllText($sh2, "#!/bin/sh`nCU45_ROLE=$($r[1]) exec `"$pw`" -NoLogo -NoProfile -File `"$file`" `"`$@`"`n"); [IO.File]::SetUnixFileMode($sh2, [IO.UnixFileMode]'UserRead, UserWrite, UserExecute, GroupRead, GroupExecute, OtherRead, OtherExecute') }
+  else { $sh2 = Join-Path $dir $r[0]; [IO.File]::WriteAllText($sh2, "#!/bin/sh`nCU45_ROLE=$($r[1]) exec `"$pw`" -NoLogo -NoProfile -File `"$file`" `"`$@`"`n"); [IO.File]::SetUnixFileMode($sh2, $exeBits) }
  }
 } catch { }
-Write-Host 'New in 51.0: NEVER SILENT, NEVER STUCK - a heartbeat line every 10 s while a long action or a model call runs (and beat.json every 5 s), Find-CuFast (seconds instead of a 120 s scan timeout), whole-profile scans are cut at 45 s with the fix in the answer, a loop guard for repeated read-only commands, console QuickEdit switched off (a stray click can no longer freeze the run), journal.jsonl of every action. CU51=off = exactly 50.0. /cu51 status, /cu51 log, /test51. Nothing of 50.0 was removed.' -ForegroundColor Cyan
+Write-Host 'New in 52.0: PCB ROUTING 1.8x FASTER WITH IDENTICAL COPPER (measured: 52.2 s -> 28.4 s on the 20-part board; an exact reachability check replaces the 36-million-node dead-end searches, the A* heap is typed arrays; the old and the new engine write byte-identical results), and every finished 嘉立创EDA job is READ BACK from the editor (parts, nets, tracks, vias, clearance + open-net verifier) with a verdict and a report file in <data>\reports. CU52=off = exactly 51.0. /cu52 status, /cu52 report, /test52 [full]. Nothing of 51.0 was removed.' -ForegroundColor Cyan
 if ($env:CU_INSTALL_ONLY -eq '1') { Write-Host ('Installed. Start it with:  pwsh -NoProfile -ExecutionPolicy Bypass -File "' + $file + '"') -ForegroundColor DarkGray; return }
 if (-not $pw) {
  Write-Host 'PowerShell 7 was not found. Install it with:  winget install --id Microsoft.PowerShell -e' -ForegroundColor Yellow
  Write-Host ('Then run:  pwsh -NoProfile -ExecutionPolicy Bypass -File ' + $file) -ForegroundColor Yellow
 } else {
- Write-Host ('Next time start it with:  pwsh -NoProfile -ExecutionPolicy Bypass -File "' + $file + '"   (or the cu51 / cu45 launcher in ' + $dir + ';  cu50 = the old version unchanged)') -ForegroundColor DarkGray
+ Write-Host ('Next time start it with:  pwsh -NoProfile -ExecutionPolicy Bypass -File "' + $file + '"   (or the cu52 / cu45 launcher in ' + $dir + ';  cu51 = the old 51.0 unchanged, cu50 = the old 50.0 unchanged)') -ForegroundColor DarkGray
  $set = @{}; foreach ($kv in @{ POWERSHELL_UPDATECHECK = 'Off'; POWERSHELL_TELEMETRY_OPTOUT = '1'; DOTNET_CLI_TELEMETRY_OPTOUT = '1' }.GetEnumerator()) { if (-not [Environment]::GetEnvironmentVariable($kv.Key)) { [Environment]::SetEnvironmentVariable($kv.Key, $kv.Value); $set[$kv.Key] = 1 } }
  try { & $pw -NoLogo -NoProfile -ExecutionPolicy Bypass -File $file } finally { foreach ($k in $set.Keys) { [Environment]::SetEnvironmentVariable($k, $null) } }
 }
